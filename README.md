@@ -1,4 +1,4 @@
-API used:
+API used:mockapi.io
 GET || POST || DELETE  :https://69b3a6e9e224ec066bdcac5f.mockapi.io/webapi/products
 PUT : https://69b3a6e9e224ec066bdcac5f.mockapi.io/webapi/products/{id}
 
