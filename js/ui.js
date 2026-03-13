@@ -161,33 +161,4 @@ export async function deleteProduct(id) {
 
 }
 
-export function sortProducts(products, sortOption) {
-  let sortedProducts;
-  switch (sortOption) {
-    case "id-asc":
-      sortedProducts = products.toSorted((a, b) => a.id - b.id);
-      break;
-    case "id-desc":
-      sortedProducts = products.toSorted((a, b) => b.id - a.id);
-      break;
-    case "name-asc":
-      sortedProducts = products.toSorted((a, b) =>
-        a.name.localeCompare(b.name),
-      );
-      break;
-    case "name-desc":
-      sortedProducts = products.toSorted((a, b) =>
-        b.name.localeCompare(a.name),
-      );
-      break;
-    case "price-asc":
-      sortedProducts = products.toSorted((a, b) => a.price - b.price);
-      break;
-    case "price-desc":
-      sortedProducts = products.toSorted((a, b) => b.price - a.price);
-      break;
-    default:
-      sortedProducts = products;
-  }
-  return sortedProducts;
-}
+
