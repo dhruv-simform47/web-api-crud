@@ -108,6 +108,8 @@ export function addProduct() {getProductById
   }
 }
 
+//put api code 
+
 export async function  editProduct(id) {
   const inpName = $("#prodName").val();
   const inpDesc = $("#prodDesc").val();
@@ -139,6 +141,63 @@ export async function  editProduct(id) {
       renderProductList(productList);
   }
 }
+
+//below is the put and patch edit code which is not supported by mockapi 
+
+// export async function editProduct(id) {
+//   const inpName = $("#prodName").val();
+//   const inpDesc = $("#prodDesc").val();
+//   const inpPrice = $("#prodPrice").val();
+//   const imgString = $("#imgView").attr("src");
+
+//   const oldProduct = await getProductById(id);
+
+//   // detect changed fields
+//   let updatedFields = {};
+
+//   if (inpName !== oldProduct.name) updatedFields.name = inpName;
+//   if (inpDesc !== oldProduct.desc) updatedFields.desc = inpDesc;
+//   if (inpPrice !== oldProduct.price) updatedFields.price = inpPrice;
+//   if (imgString !== oldProduct.image) updatedFields.image = imgString;
+
+//   const changedCount = Object.keys(updatedFields).length;
+
+//   let method;
+//   let dataToSend;
+
+//   // if ALL fields changed → PUT
+//   if (changedCount === 4) {
+//     method = "PUT";
+//     dataToSend = {
+//       name: inpName,
+//       desc: inpDesc,
+//       price: inpPrice,
+//       image: imgString
+//     };
+//   }
+//   // otherwise → PATCH
+//   else {
+//     method = "PATCH";
+//     dataToSend = updatedFields;
+//   }
+
+//   $.ajax({
+//     url: `https://69b3a6e9e224ec066bdcac5f.mockapi.io/webapi/products/${id}`,
+//     type: method,
+//     contentType: "application/json",
+//     data: JSON.stringify(dataToSend),
+
+//     success: function () {
+//       getProducts().then((productList) => {
+//         renderProductList(productList);
+//       });
+//     },
+
+//     error: function () {
+//       console.error("Error while updating product");
+//     }
+//   });
+// }
 
 export async function deleteProduct(id) {
   let isConfirmed = confirm("Are you sure you want to delete?");
